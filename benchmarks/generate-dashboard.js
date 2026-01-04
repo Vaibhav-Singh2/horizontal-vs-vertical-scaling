@@ -270,7 +270,8 @@ function generateLinkedInDashboard() {
 
         <!-- Stress Test Results -->
         <div class="chart-section">
-            <h2>🔥 Stress Test Results</h2>
+            <h2>🔥 Stress Test Results (Horizontal Scaling)</h2>
+            <p style="color: #666; margin-bottom: 20px;">Testing system resilience under extreme load conditions (20x traffic spike)</p>
             <div class="metrics-grid">
                 <div class="metric-card" style="background: linear-gradient(135deg, #27ae60 0%, #229954 100%);">
                     <div class="label">Ramp-Up Test</div>
@@ -300,7 +301,8 @@ function generateLinkedInDashboard() {
 
         <!-- Throughput Scaling Efficiency -->
         <div class="chart-section">
-            <h2>📊 Scaling Efficiency Analysis</h2>
+            <h2>📊 Scaling Efficiency Analysis (Vertical vs Horizontal)</h2>
+            <p style="color: #666; margin-bottom: 20px;">Comparing throughput scaling across different configurations</p>
             <div class="chart-container">
                 <canvas id="scalingEfficiencyChart"></canvas>
             </div>
