@@ -1,6 +1,13 @@
 # 📊 Scalability Demo: Vertical vs Horizontal Scaling
 
+[![GitHub](https://img.shields.io/badge/GitHub-horizontal--vs--vertical--scaling-blue?logo=github)](https://github.com/Vaibhav-Singh2/horizontal-vs-vertical-scaling)
+[![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker)](https://www.docker.com/)
+[![Node.js](https://img.shields.io/badge/Node.js-18+-339933?logo=node.js)](https://nodejs.org/)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
 A comprehensive performance testing framework comparing vertical (scale up) vs horizontal (scale out) scaling strategies with real-world workloads.
+
+> 🔗 **Repository**: [https://github.com/Vaibhav-Singh2/horizontal-vs-vertical-scaling](https://github.com/Vaibhav-Singh2/horizontal-vs-vertical-scaling)
 
 ## 🎯 Key Results
 
