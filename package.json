@@ -1,0 +1,30 @@
+{
+  "name": "scalability-demo",
+  "version": "1.0.0",
+  "description": "Vertical vs Horizontal Scaling Demonstration",
+  "main": "server/app.js",
+  "scripts": {
+    "start": "node server/app.js",
+    "test-vertical": "node benchmarks/test-vertical.js",
+    "test-horizontal": "node benchmarks/test-horizontal.js",
+    "compare": "node benchmarks/compare.js",
+    "test-vertical-advanced": "node benchmarks/test-vertical-advanced.js",
+    "test-horizontal-advanced": "node benchmarks/test-horizontal-advanced.js",
+    "stress-test": "node benchmarks/stress-test.js",
+    "dashboard": "node benchmarks/generate-dashboard.js"
+  },
+  "keywords": [
+    "scalability",
+    "vertical-scaling",
+    "horizontal-scaling",
+    "system-design"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "axios": "^1.6.0",
+    "chalk": "^4.1.2",
+    "dotenv": "^16.3.1"
+  }
+}

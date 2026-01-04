@@ -1,0 +1,88 @@
+# Horizontal Scaling Configuration
+# Multiple identical instances with load balancer
+
+services:
+  # Load Balancer (simplified)
+  loadbalancer:
+    build:
+      context: .
+      dockerfile: Dockerfile.lb
+    container_name: scalability-lb
+    environment:
+      - PORT=3000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - app1
+      - app2
+      - app3
+      - app4
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 256M
+
+  # Server 1
+  app1:
+    build: .
+    container_name: scalability-h-server1
+    environment:
+      - PORT=3001
+      - SERVER_ID=horizontal-server-1
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 1024M
+        reservations:
+          cpus: '0.5'
+          memory: 512M
+
+  # Server 2
+  app2:
+    build: .
+    container_name: scalability-h-server2
+    environment:
+      - PORT=3001
+      - SERVER_ID=horizontal-server-2
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 1024M
+        reservations:
+          cpus: '0.5'
+          memory: 512M
+
+  # Server 3
+  app3:
+    build: .
+    container_name: scalability-h-server3
+    environment:
+      - PORT=3001
+      - SERVER_ID=horizontal-server-3
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 1024M
+        reservations:
+          cpus: '0.5'
+          memory: 512M
+
+  # Server 4
+  app4:
+    build: .
+    container_name: scalability-h-server4
+    environment:
+      - PORT=3001
+      - SERVER_ID=horizontal-server-4
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 1024M
+        reservations:
+          cpus: '0.5'
+          memory: 512M

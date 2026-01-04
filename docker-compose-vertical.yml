@@ -1,0 +1,75 @@
+# Vertical Scaling Configuration
+# Same app, different resource allocations
+
+services:
+  # Small: 0.5 CPU, 512MB RAM
+  app-small:
+    build: .
+    container_name: scalability-small
+    environment:
+      - PORT=3001
+      - SERVER_ID=small-0.5cpu-512mb
+    ports:
+      - "3001:3001"
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512M
+        reservations:
+          cpus: '0.25'
+          memory: 256M
+
+  # Medium: 1 CPU, 1GB RAM
+  app-medium:
+    build: .
+    container_name: scalability-medium
+    environment:
+      - PORT=3002
+      - SERVER_ID=medium-1cpu-1gb
+    ports:
+      - "3002:3002"
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 1024M
+        reservations:
+          cpus: '0.5'
+          memory: 512M
+
+  # Large: 2 CPU, 2GB RAM
+  app-large:
+    build: .
+    container_name: scalability-large
+    environment:
+      - PORT=3003
+      - SERVER_ID=large-2cpu-2gb
+    ports:
+      - "3003:3003"
+    deploy:
+      resources:
+        limits:
+          cpus: '2.0'
+          memory: 2048M
+        reservations:
+          cpus: '1.0'
+          memory: 1024M
+
+  # X-Large: 4 CPU, 4GB RAM
+  app-xlarge:
+    build: .
+    container_name: scalability-xlarge
+    environment:
+      - PORT=3004
+      - SERVER_ID=xlarge-4cpu-4gb
+    ports:
+      - "3004:3004"
+    deploy:
+      resources:
+        limits:
+          cpus: '4.0'
+          memory: 4096M
+        reservations:
+          cpus: '2.0'
+          memory: 2048M
