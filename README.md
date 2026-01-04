@@ -11,7 +11,7 @@ A comprehensive performance testing framework comparing vertical (scale up) vs h
 - **Perfect load distribution** (25% per server)
 - **100% success rate** across all tests
 
-**Stress Test:**
+**Stress Test (Horizontal Scaling):**
 
 - Handled **20x traffic spike** (50 → 1000 req/s)
 - **19% degradation** during extreme load (realistic and acceptable)
@@ -53,7 +53,7 @@ npm install
 | **Horizontal Scaling** |
 | 4×1 CPU                | 4.0 | 4GB    | **552ms**    | **1035ms** | **99.28 req/s** | **100%**     |
 
-### Stress Test Results
+### Stress Test Results (Horizontal Scaling)
 
 **20x Traffic Spike (50 → 1000 req/s):**
 
@@ -223,11 +223,16 @@ scalability-demo/
 
 ### Cost Analysis (CPU-seconds per request)
 
+**Vertical Scaling:**
+
 - Small (0.5 CPU): 0.0473
 - Medium (1.0 CPU): 0.0234
 - Large (2.0 CPU): 0.0404
 - X-Large (4.0 CPU): 0.0854
-- **Horizontal (4.0 CPU): 0.0222** ✅ (Most cost-effective)
+
+**Horizontal Scaling:**
+
+- **4×1 CPU (4.0 CPU total): 0.0222** ✅ (Most cost-effective)
 
 ## 🚀 Next Steps
 
